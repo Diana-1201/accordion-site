@@ -1,0 +1,173 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.5;
+    background-color: #452600;
+    padding: 20px;
+}
+
+.cafe {
+    max-width: 1000px;
+    margin: 0 auto;
+    width: 100%;
+}
+
+.cafe-item {
+    background-color: #452600;
+    margin-bottom: 10px;
+    border: 1px solid #6b3a00;
+}
+
+.cafe-input[type="radio"] {
+    display: none;
+}
+
+.cafe-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    color: #fff5eb;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.cafe-text {
+    flex-grow: 1;
+    font-size: 18px;
+}
+
+.cafe-icon {
+    width: 24px;
+    height: 24px;
+    position: relative;
+}
+
+.cafe-icon::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) rotate(45deg);
+    width: 12px;
+    height: 12px;
+    border-top: 2px solid #fff5eb;
+    border-right: 2px solid #fff5eb;
+    transition: all 0.3s ease;
+}
+
+.cafe-photo-label {
+    display: block;
+    cursor: pointer;
+}
+
+.cafe-photo {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease-in-out;
+}
+
+.cafe-photo img {
+    width: 100%;
+    height: auto;
+    display: block;
+    opacity: 0;
+    transition: opacity 0.3s ease-in;
+}
+
+@media (hover: hover) and (pointer: fine) {
+    .cafe-item:hover .cafe-title {
+        color: #fcbb79;
+    }
+    
+    .cafe-item:hover .cafe-icon::before {
+        border-color: #fcbb79;
+        transform: translate(-50%, -50%) rotate(-135deg);
+    }
+    
+    .cafe-item:hover .cafe-photo {
+        max-height: 500px;
+    }
+    
+    .cafe-item:hover .cafe-photo img {
+        opacity: 0.7;
+    }
+}
+
+.cafe-input[type="radio"]:checked ~ .cafe-title {
+    color: #fcbb79;
+}
+
+.cafe-input[type="radio"]:checked ~ .cafe-icon::before {
+    border-color: #fcbb79;
+    transform: translate(-50%, -50%) rotate(-135deg);
+}
+
+.cafe-input[type="radio"]:checked ~ .cafe-photo-label .cafe-photo {
+    max-height: 500px;
+}
+
+.cafe-input[type="radio"]:checked ~ .cafe-photo-label .cafe-photo img {
+    opacity: 1;
+}
+
+@media screen and (max-width: 320px) {
+    .cafe {
+        padding: 10px;
+    }
+    
+    .cafe-text {
+        font-size: 14px;
+    }
+    
+    .cafe-icon {
+        width: 20px;
+        height: 20px;
+    }
+    
+    .cafe-icon::before {
+        width: 10px;
+        height: 10px;
+    }
+    
+    .cafe-title {
+        padding: 12px 15px;
+    }
+}
+
+@media screen and (min-width: 768px) and (max-width: 820px) {
+    .cafe-text {
+        font-size: 16px;
+    }
+    
+    .cafe-icon {
+        width: 22px;
+        height: 22px;
+    }
+    
+    .cafe-icon::before {
+        width: 11px;
+        height: 11px;
+    }
+}
+
+@media screen and (min-width: 1200px) {
+    .cafe-text {
+        font-size: 18px;
+    }
+    
+    .cafe-icon {
+        width: 24px;
+        height: 24px;
+    }
+    
+    .cafe-icon::before {
+        width: 12px;
+        height: 12px;
+    }
+}
